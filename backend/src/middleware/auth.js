@@ -26,6 +26,11 @@ function authorizeRoles(...allowedRoles) {
         error: `Access denied. Required role: ${allowedRoles.join(' or ')}`
       });
     }
+    if (req.user.role === 'ADMIN' && Number(req.user.id) !== 1) {
+      return res.status(403).json({
+        error: 'Access denied. Only user id = 1 is permitted to act as ADMIN.'
+      });
+    }
     next();
   };
 }

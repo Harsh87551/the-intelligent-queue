@@ -26,6 +26,53 @@ router.get('/test-types', async (req, res) => {
   }
 });
 
+// Create a new test type or consultation (ADMIN only)
+router.post('/test-types', authenticateToken, authorizeRoles('ADMIN'), async (req, res) => {
+  try {
+    const {
+      code,
+      name,
+      category,
+      resourceType,
+      defaultDurationMins = 15,
+      requiresPrerequisiteResults = false
+    } = req.body;
+
+    if (!code || !name || !category || !['DOCTOR', 'STATION'].includes(resourceType)) {
+      return res.status(400).json({
+        error: 'Code, name, category, and resourceType (DOCTOR/STATION) are required.'
+      });
+    }
+
+    const pool = getPool();
+    const cleanCode = code.trim().toUpperCase();
+    const [existing] = await pool.query('SELECT id FROM test_types WHERE code = ?', [cleanCode]);
+    if (existing.length > 0) {
+      return res.status(409).json({ error: `Test code "${cleanCode}" already exists.` });
+    }
+
+    const [result] = await pool.query(
+      `INSERT INTO test_types (code, name, category, resource_type, default_duration_mins, requires_prerequisite_results)
+       VALUES (?, ?, ?, ?, ?, ?)`,
+      [
+        cleanCode,
+        name.trim(),
+        category.trim(),
+        resourceType,
+        Number(defaultDurationMins) || 15,
+        Boolean(requiresPrerequisiteResults)
+      ]
+    );
+
+    res.status(201).json({
+      message: `Test / Consultation "${name.trim()}" added.`,
+      id: result.insertId
+    });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to create test type', details: err.message });
+  }
+});
+
 // Live queue board (authenticated staff)
 router.get('/live', authenticateToken, async (req, res) => {
   try {

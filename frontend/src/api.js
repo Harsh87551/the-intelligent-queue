@@ -53,6 +53,8 @@ export const api = {
     request('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) }),
   register: (payload) =>
     request('/auth/register', { method: 'POST', body: JSON.stringify(payload) }),
+  adminExists: () => request('/auth/admin-exists'),
+  getMe: () => request('/auth/me'),
   getTestTypes: () => request('/queue/test-types'),
   getLiveQueue: () => request('/queue/live'),
   trackToken: (tokenCode) => request(`/queue/track/${encodeURIComponent(tokenCode)}`),
@@ -68,6 +70,10 @@ export const api = {
   returnHoldStep: (stepId) => request(`/queue/steps/${stepId}/return-hold`, { method: 'POST' }),
   escalateUrgent: (visitId) => request(`/queue/visits/${visitId}/urgent`, { method: 'POST' }),
   getResources: () => request('/resources'),
+  createResource: (payload) =>
+    request('/resources', { method: 'POST', body: JSON.stringify(payload) }),
+  createTestType: (payload) =>
+    request('/queue/test-types', { method: 'POST', body: JSON.stringify(payload) }),
   updateResourceStatus: (id, payload) =>
     request(`/resources/${id}/status`, { method: 'PATCH', body: JSON.stringify(payload) }),
   getAnalytics: () => request('/analytics'),

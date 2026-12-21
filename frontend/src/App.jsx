@@ -179,7 +179,7 @@ export default function App() {
           />
         )}
         {activeTab === 'stations' && (
-          <StationsConsole queueData={queueData} onRefresh={fetchLive} onToast={showToast} />
+          <StationsConsole queueData={queueData} user={user} onRefresh={fetchLive} onToast={showToast} />
         )}
         {activeTab === 'analytics' && <AnalyticsView refreshTrigger={queueData?.generatedAt} />}
         {activeTab === 'tracker' && <PatientTracker />}

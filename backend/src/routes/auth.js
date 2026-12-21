@@ -6,6 +6,16 @@ const { authenticateToken, JWT_SECRET } = require('../middleware/auth');
 
 const router = express.Router();
 
+router.get('/admin-exists', async (req, res) => {
+  try {
+    const pool = getPool();
+    const [[row]] = await pool.query('SELECT COUNT(*) AS cnt FROM users');
+    res.json({ adminExists: Number(row.cnt) > 0 });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to check admin status', details: err.message });
+  }
+});
+
 router.post('/register', async (req, res) => {
   try {
     const { name, email, password, role = 'RECEPTIONIST' } = req.body;
@@ -19,8 +29,19 @@ router.post('/register', async (req, res) => {
       return res.status(409).json({ error: 'An account with this email already exists.' });
     }
 
+    const [[countRow]] = await pool.query('SELECT COUNT(*) AS cnt FROM users');
+    const isFirstUser = Number(countRow.cnt) === 0;
+
+    if (role === 'ADMIN' && !isFirstUser) {
+      return res.status(403).json({
+        error: 'Only the primary account (id = 1) can be ADMIN.'
+      });
+    }
+
     const passwordHash = await bcrypt.hash(password, 10);
-    const validRoles = ['ADMIN', 'RECEPTIONIST', 'DOCTOR', 'CLINICAL_STAFF'];
+    const validRoles = isFirstUser
+      ? ['ADMIN', 'RECEPTIONIST', 'DOCTOR', 'CLINICAL_STAFF']
+      : ['RECEPTIONIST', 'DOCTOR', 'CLINICAL_STAFF'];
     const safeRole = validRoles.includes(role) ? role : 'RECEPTIONIST';
 
     const [result] = await pool.query(

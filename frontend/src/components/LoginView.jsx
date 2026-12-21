@@ -1,46 +1,27 @@
-import React, { useState } from 'react';
-import { Activity, ShieldCheck, ArrowRight, Sparkles, UserCheck, Search } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Activity, ShieldCheck, ArrowRight, Sparkles, Search } from 'lucide-react';
 import { api, setAuth } from '../api';
-
-const DEMO_ACCOUNTS = [
-  {
-    label: 'Centre Manager',
-    role: 'ADMIN',
-    email: 'manager@iqcentre.com',
-    desc: 'Full analytics, bottlenecks & overrides',
-    accent: 'from-cyan-50 to-blue-50 border-cyan-200 text-cyan-900 hover:border-cyan-400'
-  },
-  {
-    label: 'Receptionist',
-    role: 'RECEPTIONIST',
-    email: 'reception@iqcentre.com',
-    desc: 'Check-in, multi-test & live queue',
-    accent: 'from-emerald-50 to-teal-50 border-emerald-200 text-emerald-900 hover:border-emerald-400'
-  },
-  {
-    label: 'Clinical Triage',
-    role: 'CLINICAL_STAFF',
-    email: 'triage@iqcentre.com',
-    desc: 'Authorize urgent cases & triage',
-    accent: 'from-rose-50 to-orange-50 border-rose-200 text-rose-900 hover:border-rose-400'
-  },
-  {
-    label: 'Doctor Console',
-    role: 'DOCTOR',
-    email: 'doctor@iqcentre.com',
-    desc: 'Room queue, call next & delays',
-    accent: 'from-violet-50 to-purple-50 border-violet-200 text-violet-900 hover:border-violet-400'
-  }
-];
 
 export default function LoginView({ onLoginSuccess, onOpenTracker }) {
   const [isRegister, setIsRegister] = useState(false);
+  const [canRegisterAdmin, setCanRegisterAdmin] = useState(false);
   const [name, setName] = useState('');
-  const [email, setEmail] = useState('manager@iqcentre.com');
-  const [password, setPassword] = useState('password123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [role, setRole] = useState('RECEPTIONIST');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    api
+      .adminExists()
+      .then((res) => {
+        const allowAdmin = !res.adminExists;
+        setCanRegisterAdmin(allowAdmin);
+        if (allowAdmin) setRole('ADMIN');
+      })
+      .catch(() => setCanRegisterAdmin(false));
+  }, [isRegister]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -50,20 +31,6 @@ export default function LoginView({ onLoginSuccess, onOpenTracker }) {
       const res = isRegister
         ? await api.register({ name, email, password, role })
         : await api.login(email, password);
-      setAuth(res.token, res.user);
-      onLoginSuccess(res.user);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const quickLogin = async (demoEmail) => {
-    setError('');
-    setLoading(true);
-    try {
-      const res = await api.login(demoEmail, 'password123');
       setAuth(res.token, res.user);
       onLoginSuccess(res.user);
     } catch (err) {
@@ -174,7 +141,8 @@ export default function LoginView({ onLoginSuccess, onOpenTracker }) {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-cyan-500 focus:bg-white"
+                placeholder="you@iqcentre.com"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-cyan-500 focus:bg-white"
               />
             </div>
 
@@ -185,7 +153,8 @@ export default function LoginView({ onLoginSuccess, onOpenTracker }) {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-cyan-500 focus:bg-white"
+                placeholder="Enter your password"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-cyan-500 focus:bg-white"
               />
             </div>
 
@@ -197,10 +166,10 @@ export default function LoginView({ onLoginSuccess, onOpenTracker }) {
                   onChange={(e) => setRole(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-cyan-500 focus:bg-white"
                 >
+                  {canRegisterAdmin && <option value="ADMIN">Centre Manager (Admin)</option>}
                   <option value="RECEPTIONIST">Receptionist</option>
                   <option value="CLINICAL_STAFF">Clinical Triage Staff</option>
                   <option value="DOCTOR">Doctor</option>
-                  <option value="ADMIN">Centre Manager (Admin)</option>
                 </select>
               </div>
             )}
@@ -227,29 +196,6 @@ export default function LoginView({ onLoginSuccess, onOpenTracker }) {
               {isRegister ? 'Already have an account? Sign in' : 'Need a new staff account? Register'}
             </button>
           </div>
-
-          {!isRegister && (
-            <div className="mt-6 pt-5 border-t border-slate-200">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-1.5">
-                <UserCheck className="w-3.5 h-3.5 text-cyan-600" />
-                1-Click Demo Role Access (password123)
-              </p>
-              <div className="grid grid-cols-2 gap-2.5">
-                {DEMO_ACCOUNTS.map((acc) => (
-                  <button
-                    key={acc.email}
-                    type="button"
-                    disabled={loading}
-                    onClick={() => quickLogin(acc.email)}
-                    className={`text-left p-2.5 rounded-xl bg-gradient-to-br border transition hover:scale-[1.01] ${acc.accent}`}
-                  >
-                    <p className="text-xs font-bold">{acc.label}</p>
-                    <p className="text-[10px] opacity-80 truncate mt-0.5">{acc.desc}</p>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
       </div>
     </div>

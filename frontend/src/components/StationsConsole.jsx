@@ -8,14 +8,20 @@ import {
   Power,
   Clock,
   Play,
-  PauseCircle
+  PauseCircle,
+  Plus,
+  FlaskConical
 } from 'lucide-react';
 import { api } from '../api';
+import { AddResourceModal, AddTestTypeModal } from './AdminManageModals';
 
-export default function StationsConsole({ queueData, onRefresh, onToast }) {
+export default function StationsConsole({ queueData, user, onRefresh, onToast }) {
   const [filterType, setFilterType] = useState('ALL');
+  const [showAddResource, setShowAddResource] = useState(false);
+  const [showAddTest, setShowAddTest] = useState(false);
   const resources = queueData?.resources || [];
   const steps = queueData?.steps || [];
+  const isAdmin = user?.role === 'ADMIN';
 
   const filtered =
     filterType === 'ALL' ? resources : resources.filter((r) => r.type === filterType);
@@ -34,13 +40,34 @@ export default function StationsConsole({ queueData, onRefresh, onToast }) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold text-slate-900">Doctors &amp; Diagnostic Stations (20 Resources)</h2>
+          <h2 className="text-lg font-bold text-slate-900">
+            Doctors &amp; Diagnostic Stations ({resources.length} Resources)
+          </h2>
           <p className="text-xs text-slate-500">
-            8 Diagnostic Stations &amp; 12 Doctors · Toggle Offline to trigger automatic backup rerouting
+            Toggle Offline to trigger automatic backup rerouting across active stations
           </p>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {isAdmin && (
+            <>
+              <button
+                onClick={() => setShowAddResource(true)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white text-xs font-bold shadow-sm transition"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                Add Doctor / Station
+              </button>
+              <button
+                onClick={() => setShowAddTest(true)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-xs font-bold transition"
+              >
+                <FlaskConical className="w-3.5 h-3.5" />
+                Add Test Type
+              </button>
+            </>
+          )}
+
           {['ALL', 'STATION', 'DOCTOR'].map((t) => (
             <button
               key={t}
@@ -51,7 +78,11 @@ export default function StationsConsole({ queueData, onRefresh, onToast }) {
                   : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900'
               }`}
             >
-              {t === 'ALL' ? 'All (20)' : t === 'STATION' ? 'Stations (8)' : 'Doctors (12)'}
+              {t === 'ALL'
+                ? `All (${resources.length})`
+                : t === 'STATION'
+                ? `Stations (${resources.filter((r) => r.type === 'STATION').length})`
+                : `Doctors (${resources.filter((r) => r.type === 'DOCTOR').length})`}
             </button>
           ))}
         </div>
@@ -262,6 +293,28 @@ export default function StationsConsole({ queueData, onRefresh, onToast }) {
           );
         })}
       </div>
+
+      {showAddResource && (
+        <AddResourceModal
+          onClose={() => setShowAddResource(false)}
+          onSuccess={(res) => {
+            setShowAddResource(false);
+            onToast(res.message, 'success');
+            onRefresh();
+          }}
+        />
+      )}
+
+      {showAddTest && (
+        <AddTestTypeModal
+          onClose={() => setShowAddTest(false)}
+          onSuccess={(res) => {
+            setShowAddTest(false);
+            onToast(res.message, 'success');
+            onRefresh();
+          }}
+        />
+      )}
     </div>
   );
 }

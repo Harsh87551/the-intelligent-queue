@@ -1,9 +1,50 @@
 const express = require('express');
 const { getPool } = require('../config/db');
-const { authenticateToken } = require('../middleware/auth');
+const { authenticateToken, authorizeRoles } = require('../middleware/auth');
 const { rerouteFromOfflineResource } = require('../services/queueManager');
 
 const router = express.Router();
+
+// Create a new Doctor or Diagnostic Station (ADMIN only)
+router.post('/', authenticateToken, authorizeRoles('ADMIN'), async (req, res) => {
+  try {
+    const {
+      code,
+      name,
+      type,
+      specialtyOrCategory,
+      roomNumber,
+      shiftStart = '08:00',
+      shiftEnd = '20:00'
+    } = req.body;
+
+    if (!code || !name || !['DOCTOR', 'STATION'].includes(type) || !specialtyOrCategory || !roomNumber) {
+      return res.status(400).json({
+        error: 'Code, name, type (DOCTOR/STATION), specialty/category, and room number are required.'
+      });
+    }
+
+    const pool = getPool();
+    const cleanCode = code.trim().toUpperCase();
+    const [existing] = await pool.query('SELECT id FROM resources WHERE code = ?', [cleanCode]);
+    if (existing.length > 0) {
+      return res.status(409).json({ error: `Resource code "${cleanCode}" already exists.` });
+    }
+
+    const [result] = await pool.query(
+      `INSERT INTO resources (code, name, type, specialty_or_category, room_number, status, delay_minutes, shift_start, shift_end)
+       VALUES (?, ?, ?, ?, ?, 'ONLINE', 0, ?, ?)`,
+      [cleanCode, name.trim(), type, specialtyOrCategory.trim(), roomNumber.trim(), shiftStart, shiftEnd]
+    );
+
+    res.status(201).json({
+      message: `${type === 'DOCTOR' ? 'Doctor' : 'Diagnostic Station'} "${name.trim()}" added.`,
+      id: result.insertId
+    });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to create resource', details: err.message });
+  }
+});
 
 // Get all resources with live queue counts
 router.get('/', authenticateToken, async (req, res) => {
