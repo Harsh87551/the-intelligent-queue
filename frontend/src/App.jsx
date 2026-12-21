@@ -181,7 +181,7 @@ export default function App() {
         {activeTab === 'stations' && (
           <StationsConsole queueData={queueData} onRefresh={fetchLive} onToast={showToast} />
         )}
-        {activeTab === 'analytics' && <AnalyticsView />}
+        {activeTab === 'analytics' && <AnalyticsView refreshTrigger={queueData?.generatedAt} />}
         {activeTab === 'tracker' && <PatientTracker />}
       </main>
 

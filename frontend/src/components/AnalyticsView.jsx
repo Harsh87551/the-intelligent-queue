@@ -7,17 +7,22 @@ import {
 } from 'lucide-react';
 import { api } from '../api';
 
-export default function AnalyticsView() {
+export default function AnalyticsView({ refreshTrigger }) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    api
-      .getAnalytics()
-      .then(setData)
-      .catch(console.error)
-      .finally(() => setLoading(false));
-  }, []);
+    const load = () => {
+      api
+        .getAnalytics()
+        .then(setData)
+        .catch(console.error)
+        .finally(() => setLoading(false));
+    };
+    load();
+    const timer = setInterval(load, 5000);
+    return () => clearInterval(timer);
+  }, [refreshTrigger]);
 
   if (loading || !data) {
     return (

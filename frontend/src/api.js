@@ -1,4 +1,9 @@
-const API_BASE = '/api';
+const rawBase = import.meta.env.VITE_API_BASE?.trim().replace(/\/$/, '');
+const API_BASE = import.meta.env.DEV
+  ? '/api'
+  : rawBase
+  ? `${rawBase}/api`
+  : '/api';
 
 export function getToken() {
   return localStorage.getItem('iq_token');
