@@ -34,8 +34,8 @@ export default function StationsConsole({ queueData, onRefresh, onToast }) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold text-white">Doctors &amp; Diagnostic Stations (20 Resources)</h2>
-          <p className="text-xs text-slate-400">
+          <h2 className="text-lg font-bold text-slate-900">Doctors &amp; Diagnostic Stations (20 Resources)</h2>
+          <p className="text-xs text-slate-500">
             8 Diagnostic Stations &amp; 12 Doctors · Toggle Offline to trigger automatic backup rerouting
           </p>
         </div>
@@ -47,8 +47,8 @@ export default function StationsConsole({ queueData, onRefresh, onToast }) {
               onClick={() => setFilterType(t)}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${
                 filterType === t
-                  ? 'bg-cyan-500/20 border-cyan-500/40 text-cyan-300'
-                  : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
+                  ? 'bg-cyan-50 border-cyan-300 text-cyan-700'
+                  : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900'
               }`}
             >
               {t === 'ALL' ? 'All (20)' : t === 'STATION' ? 'Stations (8)' : 'Doctors (12)'}
@@ -67,18 +67,18 @@ export default function StationsConsole({ queueData, onRefresh, onToast }) {
 
           const statusStyle =
             res.status === 'ONLINE'
-              ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+              ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
               : res.status === 'DELAYED'
-              ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
-              : 'bg-rose-500/15 text-rose-300 border-rose-500/30';
+              ? 'bg-amber-50 text-amber-700 border-amber-200'
+              : 'bg-rose-50 text-rose-700 border-rose-200';
 
           return (
             <div
               key={res.id}
-              className={`p-5 rounded-3xl border transition flex flex-col justify-between gap-4 ${
+              className={`p-5 rounded-3xl border transition flex flex-col justify-between gap-4 shadow-sm ${
                 res.status === 'OFFLINE'
-                  ? 'bg-slate-950/80 border-rose-500/30'
-                  : 'bg-slate-900/80 border-slate-800/90 hover:border-slate-700'
+                  ? 'bg-rose-50/30 border-rose-200'
+                  : 'bg-white border-slate-200 hover:border-slate-300'
               }`}
             >
               <div>
@@ -87,8 +87,8 @@ export default function StationsConsole({ queueData, onRefresh, onToast }) {
                     <div
                       className={`w-9 h-9 rounded-xl flex items-center justify-center border ${
                         res.type === 'DOCTOR'
-                          ? 'bg-violet-500/15 border-violet-500/30 text-violet-300'
-                          : 'bg-cyan-500/15 border-cyan-500/30 text-cyan-300'
+                          ? 'bg-violet-50 border-violet-200 text-violet-700'
+                          : 'bg-cyan-50 border-cyan-200 text-cyan-700'
                       }`}
                     >
                       {res.type === 'DOCTOR' ? (
@@ -98,44 +98,44 @@ export default function StationsConsole({ queueData, onRefresh, onToast }) {
                       )}
                     </div>
                     <div>
-                      <h3 className="text-sm font-bold text-white">{res.name}</h3>
-                      <p className="text-[11px] text-slate-400">
+                      <h3 className="text-sm font-bold text-slate-900">{res.name}</h3>
+                      <p className="text-[11px] text-slate-500">
                         {res.specialty_or_category} · {res.room_number}
                       </p>
                     </div>
                   </div>
-                  <span className={`px-2 py-0.5 rounded-md border text-[10px] font-bold ${statusStyle}`}>
+                  <span className={`px-2 py-0.5 rounded-md border text-[10px] font-bold whitespace-nowrap ${statusStyle}`}>
                     {res.status}
                     {res.status === 'DELAYED' ? ` +${res.delay_minutes}m` : ''}
                   </span>
                 </div>
 
                 {/* Active Patient */}
-                <div className="mt-4 p-3 rounded-2xl bg-slate-950/80 border border-slate-800/80">
+                <div className="mt-4 p-3 rounded-2xl bg-slate-50 border border-slate-200">
                   {active ? (
                     <div className="flex items-center justify-between gap-2">
                       <div>
-                        <p className="text-[10px] font-bold uppercase text-cyan-400">
+                        <p className="text-[10px] font-bold uppercase text-cyan-700">
                           {active.status === 'CALLED' ? 'Calling Now' : 'In Progress'}
                         </p>
-                        <p className="text-xs font-bold text-white mt-0.5">
+                        <p className="text-xs font-bold text-slate-900 mt-0.5">
                           {active.token_code} · {active.patient_name}
                         </p>
-                        <p className="text-[11px] text-slate-400">{active.test_name}</p>
+                        <p className="text-[11px] text-slate-500">{active.test_name}</p>
                       </div>
                       <div className="flex items-center gap-1">
                         {active.status === 'CALLED' ? (
                           <>
                             <button
                               onClick={() => runAction(() => api.startStep(active.id), 'Started')}
-                              className="p-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30"
+                              className="p-1.5 rounded-lg bg-emerald-100 text-emerald-700 hover:bg-emerald-200"
                               title="Start"
                             >
                               <Play className="w-3.5 h-3.5" />
                             </button>
                             <button
                               onClick={() => runAction(() => api.holdStep(active.id), 'Placed on Hold')}
-                              className="p-1.5 rounded-lg bg-rose-500/20 text-rose-300 hover:bg-rose-500/30"
+                              className="p-1.5 rounded-lg bg-rose-100 text-rose-700 hover:bg-rose-200"
                               title="No-Show Hold"
                             >
                               <PauseCircle className="w-3.5 h-3.5" />
@@ -144,7 +144,7 @@ export default function StationsConsole({ queueData, onRefresh, onToast }) {
                         ) : (
                           <button
                             onClick={() => runAction(() => api.completeStep(active.id), 'Completed')}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 text-xs font-bold"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-100 text-emerald-800 hover:bg-emerald-200 text-xs font-bold"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             Done
@@ -160,7 +160,7 @@ export default function StationsConsole({ queueData, onRefresh, onToast }) {
                       {queued.length > 0 && res.status !== 'OFFLINE' && (
                         <button
                           onClick={() => runAction(() => api.callNext(res.id), 'Called next patient')}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold transition"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold transition shadow-sm"
                         >
                           <PhoneCall className="w-3.5 h-3.5" />
                           Call Next ({queued[0].token_code})
@@ -172,26 +172,26 @@ export default function StationsConsole({ queueData, onRefresh, onToast }) {
 
                 {/* Queued list preview */}
                 <div className="mt-3 space-y-1.5">
-                  <div className="flex items-center justify-between text-[11px] text-slate-400">
+                  <div className="flex items-center justify-between text-[11px] text-slate-500">
                     <span>Queued ({queued.length})</span>
                     {queued[0] && <span>Next ETA: ~{queued[0].eta_minutes}m</span>}
                   </div>
                   {queued.slice(0, 2).map((q) => (
                     <div
                       key={q.id}
-                      className="flex items-center justify-between text-xs px-2.5 py-1.5 rounded-xl bg-slate-950/50 border border-slate-800/60"
+                      className="flex items-center justify-between text-xs px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80"
                     >
-                      <span className="font-semibold text-slate-200 truncate">
+                      <span className="font-semibold text-slate-800 truncate">
                         {q.token_code} · {q.patient_name}
                       </span>
-                      <span className="text-[11px] font-bold text-cyan-400">Score {q.priority_score}</span>
+                      <span className="text-[11px] font-bold text-cyan-700">Score {q.priority_score}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
               {/* Resource Controls */}
-              <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
+              <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                 {res.status !== 'OFFLINE' ? (
                   <button
                     onClick={() =>
@@ -204,7 +204,7 @@ export default function StationsConsole({ queueData, onRefresh, onToast }) {
                         'Marked Offline & Rerouted'
                       )
                     }
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-[11px] font-bold"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-[11px] font-bold"
                   >
                     <PowerOff className="w-3.5 h-3.5" />
                     Go Offline (Reroute)
@@ -217,7 +217,7 @@ export default function StationsConsole({ queueData, onRefresh, onToast }) {
                         'Back Online'
                       )
                     }
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-[11px] font-bold"
                   >
                     <Power className="w-3.5 h-3.5" />
                     Bring Online
@@ -237,7 +237,7 @@ export default function StationsConsole({ queueData, onRefresh, onToast }) {
                         'Marked +30m Delayed'
                       )
                     }
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 text-[11px] font-bold"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-700 text-[11px] font-bold"
                   >
                     <Clock className="w-3.5 h-3.5" />
                     +30m Delay
@@ -252,7 +252,7 @@ export default function StationsConsole({ queueData, onRefresh, onToast }) {
                         'Delay Cleared'
                       )
                     }
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold"
                   >
                     Clear Delay
                   </button>

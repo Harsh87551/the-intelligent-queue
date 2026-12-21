@@ -79,23 +79,26 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#070B14] text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
       {/* Top Navigation */}
-      <header className="sticky top-0 z-40 bg-[#0B1120]/90 backdrop-blur-xl border-b border-slate-800/80">
+      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-slate-200/80 shadow-sm shadow-slate-200/40">
         <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 shrink-0">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-md shadow-cyan-500/20">
               <Activity className="w-5 h-5 text-white" />
             </div>
             <div className="flex items-center gap-2.5">
-              <span className="text-base font-extrabold tracking-tight text-white whitespace-nowrap">
-                The Intelligent Queue
+              <span className="text-base font-extrabold tracking-tight text-slate-900 whitespace-nowrap">
+                The Intelligent <span className="text-cyan-600">Queue</span>
+              </span>
+              <span className="hidden xl:inline-block px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold whitespace-nowrap">
+                LIVE · 5s SYNC
               </span>
             </div>
           </div>
 
           {/* Nav Tabs */}
-          <nav className="hidden md:flex items-center gap-1 bg-slate-950/70 p-1 rounded-2xl border border-slate-800 shrink-0">
+          <nav className="hidden md:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200 shrink-0">
             {navItems.map((item) => {
               const Icon = item.icon;
               const active = activeTab === item.id;
@@ -103,10 +106,11 @@ export default function App() {
                 <button
                   key={item.id}
                   onClick={() => setActiveTab(item.id)}
-                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${active
-                    ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30'
-                    : 'text-slate-400 hover:text-white border border-transparent'
-                    }`}
+                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${
+                    active
+                      ? 'bg-white text-cyan-700 border border-slate-200 shadow-sm'
+                      : 'text-slate-600 hover:text-slate-900 border border-transparent'
+                  }`}
                 >
                   <Icon className="w-3.5 h-3.5 shrink-0" />
                   <span>{item.label}</span>
@@ -120,20 +124,20 @@ export default function App() {
             <button
               onClick={fetchLive}
               title="Refresh Now"
-              className="p-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-400 hover:text-white transition"
+              className="p-2 rounded-xl bg-white border border-slate-200 hover:border-slate-300 text-slate-600 hover:text-slate-900 shadow-sm transition"
             >
               <RefreshCw className="w-4 h-4" />
             </button>
 
-            <div className="hidden lg:block text-right pl-2.5 border-l border-slate-800">
-              <p className="text-xs font-bold text-white leading-none whitespace-nowrap">{user.name}</p>
-              <p className="text-[10px] text-cyan-400 font-semibold mt-1 whitespace-nowrap">{user.role}</p>
+            <div className="hidden lg:block text-right pl-2.5 border-l border-slate-200">
+              <p className="text-xs font-bold text-slate-900 leading-none whitespace-nowrap">{user.name}</p>
+              <p className="text-[10px] text-cyan-600 font-semibold mt-1 whitespace-nowrap">{user.role}</p>
             </div>
 
             <button
               onClick={handleLogout}
               title="Sign Out"
-              className="p-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-rose-500/40 text-slate-400 hover:text-rose-300 transition"
+              className="p-2 rounded-xl bg-white border border-slate-200 hover:border-rose-300 text-slate-500 hover:text-rose-600 shadow-sm transition"
             >
               <LogOut className="w-4 h-4" />
             </button>
@@ -149,10 +153,11 @@ export default function App() {
               <button
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
-                className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border ${active
-                  ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30'
-                  : 'bg-slate-900 text-slate-400 border-slate-800'
-                  }`}
+                className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border ${
+                  active
+                    ? 'bg-cyan-50 text-cyan-700 border-cyan-200'
+                    : 'bg-white text-slate-600 border-slate-200'
+                }`}
               >
                 <Icon className="w-3.5 h-3.5" />
                 {item.label}
@@ -184,15 +189,16 @@ export default function App() {
       {toast && (
         <div className="fixed bottom-5 right-5 z-50 animate-bounce">
           <div
-            className={`px-4 py-3 rounded-2xl border shadow-2xl flex items-center gap-2.5 text-xs font-bold ${toast.type === 'error'
-              ? 'bg-rose-950/95 border-rose-500/40 text-rose-200'
-              : 'bg-slate-900/95 border-cyan-500/40 text-cyan-200'
-              }`}
+            className={`px-4 py-3 rounded-2xl border shadow-xl flex items-center gap-2.5 text-xs font-bold ${
+              toast.type === 'error'
+                ? 'bg-rose-50 border-rose-200 text-rose-800'
+                : 'bg-white border-cyan-200 text-slate-800'
+            }`}
           >
             {toast.type === 'error' ? (
-              <AlertCircle className="w-4 h-4 text-rose-400" />
+              <AlertCircle className="w-4 h-4 text-rose-600" />
             ) : (
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             )}
             {toast.message}
           </div>

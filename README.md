@@ -1,4 +1,4 @@
-# PulseQueue.ai — The Intelligent Queue
+# The Intelligent Queue
 
 Full-stack diagnostic centre operations & intelligent patient queue management platform built with **React + Tailwind CSS (Dark Mode, Plus Jakarta Sans)**, **Node.js + Express**, **MySQL**, **JWT**, and **bcryptjs**.
 

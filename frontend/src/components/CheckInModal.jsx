@@ -65,60 +65,60 @@ export default function CheckInModal({ testTypes, userRole, onClose, onSuccess }
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 sticky top-0 bg-slate-900/95 backdrop-blur z-10">
+    <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="bg-white border border-slate-200 rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 sticky top-0 bg-white/95 backdrop-blur z-10">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-300">
+            <div className="w-8 h-8 rounded-xl bg-cyan-50 border border-cyan-200 flex items-center justify-center text-cyan-700">
               <UserPlus className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white">Smart Patient Check-In</h3>
-              <p className="text-[11px] text-slate-400">Auto-routes to least-loaded station &amp; builds multi-test DAG</p>
+              <h3 className="text-base font-bold text-slate-900">Smart Patient Check-In</h3>
+              <p className="text-[11px] text-slate-500">Auto-routes to least-loaded station &amp; builds multi-test DAG</p>
             </div>
           </div>
-          <button onClick={onClose} className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+          <button onClick={onClose} className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="p-6 space-y-5">
           {error && (
-            <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
+            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium">
               {error}
             </div>
           )}
 
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">Patient Full Name</label>
+              <label className="block text-xs font-semibold text-slate-700 mb-1.5">Patient Full Name</label>
               <input
                 type="text"
                 required
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="e.g. Neha Deshmukh"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-cyan-500"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-cyan-500 focus:bg-white"
               />
             </div>
             <div className="grid grid-cols-3 gap-2">
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">Age</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">Age</label>
                 <input
                   type="number"
                   min="1"
                   max="120"
                   value={age}
                   onChange={(e) => setAge(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-cyan-500"
+                  className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-cyan-500 focus:bg-white"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">Gender</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">Gender</label>
                 <select
                   value={gender}
                   onChange={(e) => setGender(e.target.value)}
-                  className="w-full px-2.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-cyan-500"
+                  className="w-full px-2.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-cyan-500 focus:bg-white"
                 >
                   <option value="M">M</option>
                   <option value="F">F</option>
@@ -126,12 +126,12 @@ export default function CheckInModal({ testTypes, userRole, onClose, onSuccess }
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">Phone</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">Phone</label>
                 <input
                   type="text"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full px-2.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-cyan-500"
+                  className="w-full px-2.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-cyan-500 focus:bg-white"
                 />
               </div>
             </div>
@@ -140,7 +140,7 @@ export default function CheckInModal({ testTypes, userRole, onClose, onSuccess }
           {/* Visit Type & Arrival Simulation */}
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">Visit Type</label>
+              <label className="block text-xs font-semibold text-slate-700 mb-1.5">Visit Type</label>
               <div className="grid grid-cols-2 gap-2">
                 {['WALK_IN', 'APPOINTMENT'].map((vt) => (
                   <button
@@ -149,8 +149,8 @@ export default function CheckInModal({ testTypes, userRole, onClose, onSuccess }
                     onClick={() => setVisitType(vt)}
                     className={`py-2.5 rounded-xl text-xs font-bold border transition ${
                       visitType === vt
-                        ? 'bg-cyan-500/20 border-cyan-500/50 text-cyan-300'
-                        : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
+                        ? 'bg-cyan-50 border-cyan-300 text-cyan-700'
+                        : 'bg-slate-50 border-slate-200 text-slate-600 hover:text-slate-900'
                     }`}
                   >
                     {vt === 'WALK_IN' ? 'Walk-In' : 'Appointment'}
@@ -161,14 +161,14 @@ export default function CheckInModal({ testTypes, userRole, onClose, onSuccess }
 
             {visitType === 'APPOINTMENT' ? (
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5 flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-cyan-400" />
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5 flex items-center gap-1">
+                  <Clock className="w-3.5 h-3.5 text-cyan-600" />
                   Arrival Timing (Demo Rule)
                 </label>
                 <select
                   value={scheduledOffsetMins}
                   onChange={(e) => setScheduledOffsetMins(Number(e.target.value))}
-                  className="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-cyan-500"
+                  className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-cyan-500 focus:bg-white"
                 >
                   <option value={0}>On-Time (Scheduled Now → +300 pts)</option>
                   <option value={120}>2 Hours Early (Early Pool → +50 pts)</option>
@@ -177,15 +177,15 @@ export default function CheckInModal({ testTypes, userRole, onClose, onSuccess }
               </div>
             ) : (
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">Clinical Priority</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">Clinical Priority</label>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => setUrgencyLevel('NORMAL')}
                     className={`py-2.5 rounded-xl text-xs font-bold border transition ${
                       urgencyLevel === 'NORMAL'
-                        ? 'bg-slate-800 border-slate-600 text-white'
-                        : 'bg-slate-950 border-slate-800 text-slate-400'
+                        ? 'bg-slate-200 border-slate-300 text-slate-900'
+                        : 'bg-slate-50 border-slate-200 text-slate-600'
                     }`}
                   >
                     Normal
@@ -197,8 +197,8 @@ export default function CheckInModal({ testTypes, userRole, onClose, onSuccess }
                     title={canMarkUrgent ? 'Authorize Urgent Case' : 'Only Clinical Staff / Admin can authorize Urgent'}
                     className={`py-2.5 rounded-xl text-xs font-bold border transition disabled:opacity-40 ${
                       urgencyLevel === 'URGENT'
-                        ? 'bg-rose-500/20 border-rose-500/50 text-rose-300'
-                        : 'bg-slate-950 border-slate-800 text-slate-400'
+                        ? 'bg-rose-50 border-rose-300 text-rose-700'
+                        : 'bg-slate-50 border-slate-200 text-slate-600'
                     }`}
                   >
                     Urgent (+1000)
@@ -213,8 +213,8 @@ export default function CheckInModal({ testTypes, userRole, onClose, onSuccess }
 
           {/* Multi-Test Selector */}
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-2 flex items-center gap-1.5">
-              <Layers className="w-3.5 h-3.5 text-cyan-400" />
+            <label className="block text-xs font-semibold text-slate-700 mb-2 flex items-center gap-1.5">
+              <Layers className="w-3.5 h-3.5 text-cyan-600" />
               Select Tests &amp; Consultations ({selectedTestIds.length} selected)
             </label>
             <div className="grid sm:grid-cols-2 gap-2 max-h-52 overflow-y-auto pr-1">
@@ -227,18 +227,18 @@ export default function CheckInModal({ testTypes, userRole, onClose, onSuccess }
                     onClick={() => toggleTest(tt.id)}
                     className={`p-3 rounded-xl border text-left transition flex items-center justify-between ${
                       selected
-                        ? 'bg-cyan-500/15 border-cyan-500/40 text-white'
-                        : 'bg-slate-950/70 border-slate-800 text-slate-400 hover:border-slate-700'
+                        ? 'bg-cyan-50 border-cyan-300 text-slate-900'
+                        : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-300'
                     }`}
                   >
                     <div>
                       <p className="text-xs font-bold">{tt.name}</p>
-                      <p className="text-[10px] text-slate-400">
+                      <p className="text-[10px] text-slate-500">
                         {tt.category} · {tt.default_duration_mins}m
                         {tt.requires_prerequisite_results ? ' · Consultation' : ''}
                       </p>
                     </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-800">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">
                       {tt.code}
                     </span>
                   </button>
@@ -247,25 +247,25 @@ export default function CheckInModal({ testTypes, userRole, onClose, onSuccess }
             </div>
 
             {hasDiagnostic && hasConsult && (
-              <div className="mt-3 p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center gap-2 text-xs text-indigo-300">
+              <div className="mt-3 p-3 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center gap-2 text-xs text-indigo-800">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 Multi-Test Dependency Active: Consultation will stay <strong>BLOCKED</strong> until all selected diagnostic tests complete.
               </div>
             )}
           </div>
 
-          <div className="flex justify-end gap-3 pt-2 border-t border-slate-800">
+          <div className="flex justify-end gap-3 pt-2 border-t border-slate-200">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300"
+              className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white text-xs font-bold shadow-lg shadow-cyan-500/20"
+              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white text-xs font-bold shadow-md shadow-cyan-500/20"
             >
               {loading ? 'Checking In...' : 'Generate Token & Route'}
             </button>
